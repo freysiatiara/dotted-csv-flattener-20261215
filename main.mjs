@@ -75,7 +75,11 @@ const sorted = names.slice().sort(); // JS default order: UTF-16 code units
 const posOf = new Int32Array(nCols);
 for (let p = 0; p < nCols; p++) posOf[registry[sorted[p]]] = p;
 
-let out = sorted.map(quote).join(',') + '\n';
+// Header by hand: a map callback per column is wasted work when most
+// column names need no quoting.
+let out = '';
+for (let p = 0; p < nCols; p++) out += (p === 0 ? '' : ',') + quote(sorted[p]);
+out += '\n';
 const avgCells = nRows === 0 ? 0 : nCells / nRows;
 if (nCols === 0) {
   for (let i = 0; i < nRows; i++) out += '\n';
